@@ -7,10 +7,85 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AgarrandoLaPala" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" id="dynamicManifest" />
+  <link rel="icon" id="dynamicFavicon" />
+  <link rel="apple-touch-icon" id="dynamicAppleIcon" />
   <title>AgarrandoLaPala</title>
+  <script>
+    (function generateAppIcon() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#090b0a";
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 512, 512, 110);
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(163, 230, 53, 0.45)";
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.roundRect(22, 22, 468, 468, 92);
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(163, 230, 53, 0.14)";
+      ctx.beginPath();
+      ctx.arc(256, 256, 155, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(256, 256);
+      ctx.rotate(-Math.PI / 4);
+
+      ctx.strokeStyle = "#a3e635";
+      ctx.lineWidth = 22;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeRect(-32, -165, 64, 42);
+
+      ctx.beginPath();
+      ctx.moveTo(0, -123);
+      ctx.lineTo(0, 45);
+      ctx.stroke();
+
+      ctx.fillStyle = "#a3e635";
+      ctx.beginPath();
+      ctx.moveTo(-55, 45);
+      ctx.lineTo(55, 45);
+      ctx.lineTo(48, 130);
+      ctx.quadraticCurveTo(0, 175, -48, 130);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      const pngDataUrl = canvas.toDataURL("image/png");
+      document.getElementById("dynamicFavicon").href = pngDataUrl;
+      document.getElementById("dynamicAppleIcon").href = pngDataUrl;
+
+      const manifest = {
+        name: "AgarrandoLaPala",
+        short_name: "AgarrandoLaPala",
+        description: "Control de días, horas y ganancias trabajadas",
+        start_url: location.href,
+        display: "standalone",
+        background_color: "#090b0a",
+        theme_color: "#090b0a",
+        orientation: "portrait",
+        icons: [
+          {
+            src: pngDataUrl,
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any maskable"
+          }
+        ]
+      };
+
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById("dynamicManifest").href = URL.createObjectURL(blob);
+    })();
+  </script>
   <style>
     :root {
       --bg: #090b0a;
@@ -85,7 +160,6 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Header */
     header {
       display: flex;
       justify-content: space-between;
@@ -110,8 +184,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 1.15rem;
       box-shadow: 0 0 16px var(--lime-dim);
       flex-shrink: 0;
     }
@@ -164,7 +236,6 @@
       flex-shrink: 0;
     }
 
-    /* Banner de Instalación PWA */
     .install-banner {
       display: none;
       justify-content: space-between;
@@ -199,7 +270,6 @@
       white-space: nowrap;
     }
 
-    /* Navegación de Meses */
     .month-nav {
       display: flex;
       justify-content: space-between;
@@ -262,7 +332,7 @@
       display: inline-block;
     }
 
-    /* Tarjeta Principal Hero (Mes Actual + Plata Ganada) */
+    /* Tarjeta Principal Hero */
     .hero-card {
       background: var(--hero-bg);
       border: 1px solid var(--border);
@@ -272,6 +342,10 @@
       position: relative;
       overflow: hidden;
       box-shadow: var(--shadow);
+    }
+
+    .hero-card.is-paid {
+      border-color: var(--lime-border);
     }
 
     .hero-card::after {
@@ -355,7 +429,8 @@
 
     .hero-subgrid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr auto;
+      align-items: center;
       gap: 10px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
@@ -373,9 +448,33 @@
     }
 
     .sub-stat strong {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--text);
+    }
+
+    .pay-toggle-btn {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .pay-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pay-toggle-btn.paid {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--pill-text);
+      box-shadow: 0 2px 10px var(--lime-dim);
     }
 
     /* Calendario */
@@ -559,13 +658,13 @@
       color: var(--muted);
     }
 
-    /* Apartado Dedicado: Total Histórico Acumulado + Plata Total */
+    /* Apartado Dedicado: Total Histórico Acumulado */
     .lifetime-card {
       background: var(--lifetime-bg);
       border: 1px solid var(--lime-border);
       border-radius: 20px;
       padding: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -619,6 +718,111 @@
       margin-top: 2px;
     }
 
+    /* Registro de Cobros */
+    .payments-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .payments-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .payments-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .payments-total {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      background: var(--lime-dim);
+      border: 1px solid var(--lime-border);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .payments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .payment-empty {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .payment-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .payment-row:active {
+      border-color: var(--lime-border);
+    }
+
+    .payment-month {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+
+    .payment-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .payment-note-tag {
+      font-size: 0.7rem;
+      color: var(--mint);
+      margin-top: 2px;
+    }
+
+    .payment-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .payment-amount {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .payment-undo-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
     /* Botones de acciones */
     .actions-bar {
       display: flex;
@@ -659,7 +863,7 @@
       gap: 10px;
     }
 
-    /* Modal de edición */
+    /* Modales (Día y Cobro) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -696,10 +900,11 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
+      gap: 8px;
     }
 
     .modal-header h2 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--accent-text);
       font-weight: 700;
     }
@@ -722,6 +927,7 @@
       border-radius: 50%;
       font-size: 1.2rem;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .quick-hours {
@@ -814,6 +1020,61 @@
       color: var(--accent-text);
     }
 
+    /* Estilos específicos del modal de cobro */
+    .pay-calc-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .pay-reset-btn {
+      background: var(--lime-dim);
+      border: 1px solid var(--lime-border);
+      color: var(--accent-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .pay-amount-box {
+      background: var(--bg);
+      border: 1px solid var(--lime-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pay-currency-sign {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .pay-amount-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-strong);
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .pay-amount-input:focus {
+      outline: none;
+    }
+
     .note-input {
       width: 100%;
       background: var(--bg);
@@ -867,7 +1128,14 @@
 
   <header>
     <div class="brand">
-      <div class="brand-icon">⛏️</div>
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/>
+          <path d="M13 19l6-6"/>
+          <path d="M16 16l4 4"/>
+          <path d="M19 21l2-2"/>
+        </svg>
+      </div>
       <div class="brand-text">
         <h1>agarrandolapala</h1>
         <div class="live-date" id="liveTodayText">Cargando fecha...</div>
@@ -879,13 +1147,11 @@
     </div>
   </header>
 
-  <!-- Botón automático para instalar como App cuando esté en HTTPS -->
   <div class="install-banner" id="installBanner">
     <span>Instalá AgarrandoLaPala en tu pantalla de inicio</span>
     <button class="install-btn" id="installAppBtn">Instalar App</button>
   </div>
 
-  <!-- Selector de Mes -->
   <nav class="month-nav">
     <button class="nav-btn" id="prevMonthBtn">&#8249;</button>
     <div class="month-center">
@@ -895,8 +1161,8 @@
     <button class="nav-btn" id="nextMonthBtn">&#8250;</button>
   </nav>
 
-  <!-- Tarjeta Principal: Contador del Mes + Total en Plata -->
-  <section class="hero-card">
+  <!-- Tarjeta Principal: Contador del Mes + Plata + Botón Cobrado -->
+  <section class="hero-card" id="heroCard">
     <div class="hero-top">
       <span class="hero-label" id="heroMonthTitle">Total Diciembre 2026</span>
       <span class="hero-pill" id="monthDaysBadge">0 días</span>
@@ -916,9 +1182,10 @@
         <strong id="avgHours">0h 0m</strong>
       </div>
       <div class="sub-stat">
-        <span>Asistencia del Mes</span>
+        <span>Asistencia</span>
         <strong id="monthCoverageShort">0%</strong>
       </div>
+      <button class="pay-toggle-btn" id="togglePaidBtn">Marcar cobrado</button>
     </div>
   </section>
 
@@ -970,6 +1237,15 @@
     </div>
   </section>
 
+  <!-- Registro de Cobros -->
+  <section class="payments-card">
+    <div class="payments-header">
+      <span class="payments-title">Registro de Cobros</span>
+      <span class="payments-total" id="totalPaidSum">Cobrado: $0</span>
+    </div>
+    <div class="payments-list" id="paymentsList"></div>
+  </section>
+
   <!-- Opciones Extra -->
   <section class="actions-bar">
     <button class="btn-action btn-whatsapp" id="copySummaryBtn">
@@ -982,7 +1258,7 @@
     </div>
   </section>
 
-  <!-- Modal para cargar horas y minutos -->
+  <!-- Modal 1: Cargar horas y minutos del día -->
   <div class="modal-backdrop" id="dayModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1027,18 +1303,44 @@
     </div>
   </div>
 
+  <!-- Modal 2: Confirmar / Editar monto exacto cobrado -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="payModalTitle">Cobro Diciembre 2026</h2>
+        <button class="close-btn" id="closePayModalBtn">&times;</button>
+      </div>
+
+      <div class="pay-calc-banner">
+        <span id="payCalcInfo">Calculado: $0 (0h 0m)</span>
+        <button type="button" class="pay-reset-btn" id="resetPayCalcBtn">Usar calculado</button>
+      </div>
+
+      <div class="pay-amount-box">
+        <span class="pay-currency-sign">$</span>
+        <input type="number" min="0" step="100" id="payAmountInput" class="pay-amount-input" placeholder="0" />
+      </div>
+
+      <input type="text" id="payNoteInput" class="note-input" placeholder="Nota opcional (ej: bono incluido, adelanto descontado...)" />
+
+      <div class="modal-actions">
+        <button class="btn-delete" id="unmarkPaidBtn">Quitar cobro</button>
+        <button class="btn-save" id="confirmPayBtn">Confirmar Cobro</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = "control_horas_trabajo_2026_2027";
+    const PAYMENTS_KEY = "agarrandolapala_payments";
     const THEME_KEY = "agarrandolapala_theme";
     const RATE_KEY = "agarrandolapala_hourly_rate";
     const DEFAULT_RATE = 3300;
 
-    // Registrar Service Worker para funcionamiento PWA offline
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
 
-    // Banner de instalación PWA
     let deferredPrompt = null;
     const installBanner = document.getElementById("installBanner");
     const installAppBtn = document.getElementById("installAppBtn");
@@ -1057,10 +1359,8 @@
       installBanner.classList.remove("visible");
     });
 
-    // Tarifa por hora ($3.300 por defecto)
     let hourlyRate = parseFloat(localStorage.getItem(RATE_KEY)) || DEFAULT_RATE;
 
-    // Gestión de Tema Oscuro / Claro
     const themeToggleBtn = document.getElementById("themeToggleBtn");
     const metaThemeColor = document.getElementById("metaThemeColor");
     const savedTheme = localStorage.getItem(THEME_KEY);
@@ -1104,10 +1404,11 @@
     ];
 
     let workData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    let paymentsData = JSON.parse(localStorage.getItem(PAYMENTS_KEY)) || {};
     let defaultMonthIndex = 1;
     let selectedDateKey = null;
+    let activePayMonthObj = null;
 
-    // Fecha automatizada en tiempo real
     const now = new Date();
     const liveTodayText = document.getElementById("liveTodayText");
     liveTodayText.textContent = now.toLocaleDateString("es-AR", {
@@ -1133,6 +1434,7 @@
     const goTodayBtn = document.getElementById("goTodayBtn");
 
     // Hero
+    const heroCard = document.getElementById("heroCard");
     const heroMonthTitle = document.getElementById("heroMonthTitle");
     const monthDaysBadge = document.getElementById("monthDaysBadge");
     const monthHeroHours = document.getElementById("monthHeroHours");
@@ -1140,22 +1442,37 @@
     const editRateBtn = document.getElementById("editRateBtn");
     const avgHoursEl = document.getElementById("avgHours");
     const monthCoverageShort = document.getElementById("monthCoverageShort");
+    const togglePaidBtn = document.getElementById("togglePaidBtn");
 
-    // Stats & Lifetime DOM
+    // Stats, Lifetime & Payments DOM
     const monthCoverageEl = document.getElementById("monthCoverage");
     const monthProgressFill = document.getElementById("monthProgressFill");
     const totalLifetimeHours = document.getElementById("totalLifetimeHours");
     const totalLifetimeDays = document.getElementById("totalLifetimeDays");
     const totalLifetimeMoney = document.getElementById("totalLifetimeMoney");
+    const totalPaidSum = document.getElementById("totalPaidSum");
+    const paymentsList = document.getElementById("paymentsList");
     const saveStatus = document.getElementById("saveStatus");
 
-    // Modal DOM
+    // Modal Día DOM
     const dayModal = document.getElementById("dayModal");
     const modalDateTitle = document.getElementById("modalDateTitle");
     const modalMoneyPreview = document.getElementById("modalMoneyPreview");
     const hoursInput = document.getElementById("hoursInput");
     const minsInput = document.getElementById("minsInput");
     const noteInput = document.getElementById("noteInput");
+
+    // Modal Cobro DOM
+    const payModal = document.getElementById("payModal");
+    const payModalTitle = document.getElementById("payModalTitle");
+    const payCalcInfo = document.getElementById("payCalcInfo");
+    const payAmountInput = document.getElementById("payAmountInput");
+    const payNoteInput = document.getElementById("payNoteInput");
+    const unmarkPaidBtn = document.getElementById("unmarkPaidBtn");
+
+    function getMonthKey(monthObj) {
+      return `${monthObj.year}-${String(monthObj.month + 1).padStart(2, "0")}`;
+    }
 
     function getEntryTotalMinutes(entry) {
       if (!entry) return 0;
@@ -1175,10 +1492,16 @@
       return `${h}h ${m}m`;
     }
 
-    // Calcula plata exacta contando horas y minutos proporcionales
-    function calculateMoney(totalMins) {
-      const amount = (totalMins / 60) * hourlyRate;
+    function calculateAmountNumber(totalMins) {
+      return Math.round((totalMins / 60) * hourlyRate);
+    }
+
+    function formatCurrency(amount) {
       return "$" + Math.round(amount).toLocaleString("es-AR");
+    }
+
+    function calculateMoney(totalMins) {
+      return formatCurrency(calculateAmountNumber(totalMins));
     }
 
     function updateRateLabel() {
@@ -1200,15 +1523,173 @@
 
     function persistData() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(workData));
+      localStorage.setItem(PAYMENTS_KEY, JSON.stringify(paymentsData));
       saveStatus.textContent = "✓ Guardado";
       setTimeout(() => {
         saveStatus.textContent = "● Guardado";
       }, 2000);
     }
 
+    function getMonthMinutes(monthObj) {
+      const prefix = `${getMonthKey(monthObj)}-`;
+      let mins = 0;
+      for (const [dateKey, entry] of Object.entries(workData)) {
+        if (dateKey.startsWith(prefix)) {
+          mins += getEntryTotalMinutes(entry);
+        }
+      }
+      return mins;
+    }
+
+    // Abrir Modal de Confirmación/Edición de Cobro
+    function openPayModal(monthObj) {
+      activePayMonthObj = monthObj;
+      const mKey = getMonthKey(monthObj);
+      const mMins = getMonthMinutes(monthObj);
+      const calculated = calculateAmountNumber(mMins);
+      const existingPayment = paymentsData[mKey];
+
+      payModalTitle.textContent = `Cobro ${monthObj.name}`;
+      payCalcInfo.textContent = `Calculado: ${formatCurrency(calculated)} (${formatMinutes(mMins)})`;
+
+      if (existingPayment) {
+        payAmountInput.value = existingPayment.amount;
+        payNoteInput.value = existingPayment.note || "";
+        unmarkPaidBtn.style.visibility = "visible";
+      } else {
+        payAmountInput.value = calculated;
+        payNoteInput.value = "";
+        unmarkPaidBtn.style.visibility = "hidden";
+      }
+
+      payModal.classList.add("open");
+    }
+
+    function closePayModal() {
+      payModal.classList.remove("open");
+      activePayMonthObj = null;
+    }
+
+    togglePaidBtn.addEventListener("click", () => {
+      openPayModal(AVAILABLE_MONTHS[currentMonthIndex]);
+    });
+
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    payModal.addEventListener("click", (e) => {
+      if (e.target === payModal) closePayModal();
+    });
+
+    document.getElementById("resetPayCalcBtn").addEventListener("click", () => {
+      if (!activePayMonthObj) return;
+      const mMins = getMonthMinutes(activePayMonthObj);
+      payAmountInput.value = calculateAmountNumber(mMins);
+    });
+
+    document.getElementById("confirmPayBtn").addEventListener("click", () => {
+      if (!activePayMonthObj) return;
+      const amount = Math.max(0, Math.round(parseFloat(payAmountInput.value) || 0));
+      if (amount <= 0) {
+        alert("Ingresá un monto mayor a $0 para registrar el cobro.");
+        return;
+      }
+
+      const mKey = getMonthKey(activePayMonthObj);
+      const mMins = getMonthMinutes(activePayMonthObj);
+      const existing = paymentsData[mKey];
+      const paidDate = existing
+        ? existing.paidDate
+        : new Date().toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+      paymentsData[mKey] = {
+        monthName: activePayMonthObj.name,
+        amount,
+        minutes: mMins,
+        paidDate,
+        note: payNoteInput.value.trim()
+      };
+
+      persistData();
+      updateSummaries();
+      closePayModal();
+    });
+
+    unmarkPaidBtn.addEventListener("click", () => {
+      if (!activePayMonthObj) return;
+      const mKey = getMonthKey(activePayMonthObj);
+      delete paymentsData[mKey];
+      persistData();
+      updateSummaries();
+      closePayModal();
+    });
+
+    function renderPaymentsHistory() {
+      const keys = Object.keys(paymentsData).sort().reverse();
+      let totalCollected = 0;
+
+      keys.forEach(k => {
+        totalCollected += Number(paymentsData[k].amount) || 0;
+      });
+
+      totalPaidSum.textContent = `Cobrado: ${formatCurrency(totalCollected)}`;
+
+      if (keys.length === 0) {
+        paymentsList.innerHTML = `<div class="payment-empty">Todavía no marcaste ningún mes como cobrado.</div>`;
+        return;
+      }
+
+      paymentsList.innerHTML = "";
+      keys.forEach(mKey => {
+        const item = paymentsData[mKey];
+        const row = document.createElement("div");
+        row.className = "payment-row";
+
+        const noteHtml = item.note ? `<div class="payment-note-tag">• ${item.note}</div>` : "";
+        const info = document.createElement("div");
+        info.innerHTML = `
+          <div class="payment-month">✓ ${item.monthName}</div>
+          <div class="payment-meta">${formatMinutes(item.minutes)} · Cobrado el ${item.paidDate}</div>
+          ${noteHtml}
+        `;
+
+        // Tocar la fila permite editar ese cobro
+        row.addEventListener("click", (e) => {
+          if (e.target.classList.contains("payment-undo-btn")) return;
+          const foundMonth = AVAILABLE_MONTHS.find(m => getMonthKey(m) === mKey);
+          if (foundMonth) openPayModal(foundMonth);
+        });
+
+        const right = document.createElement("div");
+        right.className = "payment-right";
+
+        const amt = document.createElement("span");
+        amt.className = "payment-amount";
+        amt.textContent = formatCurrency(item.amount);
+
+        const undoBtn = document.createElement("button");
+        undoBtn.className = "payment-undo-btn";
+        undoBtn.title = "Eliminar cobro";
+        undoBtn.textContent = "×";
+        undoBtn.addEventListener("click", () => {
+          if (confirm(`¿Eliminar el registro de cobro de ${item.monthName}?`)) {
+            delete paymentsData[mKey];
+            persistData();
+            updateSummaries();
+          }
+        });
+
+        right.appendChild(amt);
+        right.appendChild(undoBtn);
+        row.appendChild(info);
+        row.appendChild(right);
+        paymentsList.appendChild(row);
+      });
+    }
+
     function updateSummaries() {
-      const { year, month, name } = AVAILABLE_MONTHS[currentMonthIndex];
-      const monthPrefix = `${year}-${String(month + 1).padStart(2, "0")}-`;
+      const currentMonthObj = AVAILABLE_MONTHS[currentMonthIndex];
+      const { year, month, name } = currentMonthObj;
+      const mKey = getMonthKey(currentMonthObj);
+      const monthPrefix = `${mKey}-`;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
 
       let mDays = 0;
@@ -1242,6 +1723,17 @@
       monthHeroMoney.textContent = calculateMoney(mMins);
       monthDaysBadge.textContent = `${mDays} ${mDays === 1 ? "día" : "días"}`;
 
+      const paidEntry = paymentsData[mKey];
+      if (paidEntry) {
+        heroCard.classList.add("is-paid");
+        togglePaidBtn.classList.add("paid");
+        togglePaidBtn.textContent = `✓ Cobrado (${formatCurrency(paidEntry.amount)})`;
+      } else {
+        heroCard.classList.remove("is-paid");
+        togglePaidBtn.classList.remove("paid");
+        togglePaidBtn.textContent = "Marcar cobrado";
+      }
+
       const avgMins = mDays > 0 ? Math.round(mMins / mDays) : 0;
       avgHoursEl.textContent = formatMinutes(avgMins);
 
@@ -1265,6 +1757,8 @@
       totalLifetimeHours.textContent = formatMinutes(tMins);
       totalLifetimeDays.textContent = `${tDays} ${tDays === 1 ? "día trabajado" : "días trabajados"}`;
       totalLifetimeMoney.textContent = calculateMoney(tMins);
+
+      renderPaymentsHistory();
     }
 
     function renderCalendar() {
@@ -1468,8 +1962,10 @@
     });
 
     document.getElementById("copySummaryBtn").addEventListener("click", () => {
-      const { year, month, name } = AVAILABLE_MONTHS[currentMonthIndex];
-      const monthPrefix = `${year}-${String(month + 1).padStart(2, "0")}-`;
+      const currentMonthObj = AVAILABLE_MONTHS[currentMonthIndex];
+      const { name } = currentMonthObj;
+      const mKey = getMonthKey(currentMonthObj);
+      const monthPrefix = `${mKey}-`;
 
       const lines = [`*AgarrandoLaPala - ${name}*`];
       let mDays = 0;
@@ -1488,8 +1984,13 @@
         lines.push(`• Día ${dayNum}: ${formatMinutes(mins)}${entry.note ? ` (${entry.note})` : ""}`);
       });
 
+      const paidObj = paymentsData[mKey];
+      const paidInfo = paidObj
+        ? `\n*Cobrado:* ${formatCurrency(paidObj.amount)} (${paidObj.paidDate}${paidObj.note ? ` - ${paidObj.note}` : ""})`
+        : `\n*Estado:* Pendiente de cobro`;
+
       lines.push(`\n*Total ${name}:* ${mDays} días | ${formatMinutes(mMins)}`);
-      lines.push(`*Total a cobrar (${calculateMoney(0).replace("0", hourlyRate.toLocaleString("es-AR"))}/h):* ${calculateMoney(mMins)}`);
+      lines.push(`*Calculado ($${hourlyRate.toLocaleString("es-AR")}/h):* ${calculateMoney(mMins)}${paidInfo}`);
 
       navigator.clipboard.writeText(lines.join("\n")).then(() => {
         const btn = document.getElementById("copySummaryBtn");
@@ -1500,7 +2001,12 @@
     });
 
     document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(workData, null, 2)], { type: "application/json" });
+      const backupPayload = {
+        workData,
+        paymentsData,
+        hourlyRate
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1519,10 +2025,20 @@
         try {
           const imported = JSON.parse(event.target.result);
           if (typeof imported === "object" && imported !== null) {
-            workData = imported;
+            if (imported.workData) {
+              workData = imported.workData;
+              paymentsData = imported.paymentsData || {};
+              if (imported.hourlyRate) {
+                hourlyRate = imported.hourlyRate;
+                localStorage.setItem(RATE_KEY, hourlyRate);
+                updateRateLabel();
+              }
+            } else {
+              workData = imported;
+            }
             persistData();
             renderCalendar();
-            alert("¡Datos restaurados correctamente!");
+            alert("¡Datos y cobros restaurados correctamente!");
           }
         } catch {
           alert("El archivo de respaldo no es válido.");
