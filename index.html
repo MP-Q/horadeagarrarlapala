@@ -18,45 +18,83 @@
       canvas.height = 512;
       const ctx = canvas.getContext("2d");
 
+      // Fondo oscuro redondeado
       ctx.fillStyle = "#090b0a";
       ctx.beginPath();
       ctx.roundRect(0, 0, 512, 512, 110);
       ctx.fill();
 
-      ctx.strokeStyle = "rgba(163, 230, 53, 0.45)";
-      ctx.lineWidth = 14;
+      // Marco interior sutil
+      ctx.fillStyle = "#141816";
       ctx.beginPath();
-      ctx.roundRect(22, 22, 468, 468, 92);
-      ctx.stroke();
-
-      ctx.fillStyle = "rgba(163, 230, 53, 0.14)";
-      ctx.beginPath();
-      ctx.arc(256, 256, 155, 0, Math.PI * 2);
+      ctx.roundRect(36, 36, 440, 440, 88);
       ctx.fill();
 
+      ctx.strokeStyle = "rgba(163, 230, 53, 0.35)";
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.roundRect(36, 36, 440, 440, 88);
+      ctx.stroke();
+
+      // Dibujo vectorial de la pala centrada
       ctx.save();
       ctx.translate(256, 256);
-      ctx.rotate(-Math.PI / 4);
 
-      ctx.strokeStyle = "#a3e635";
-      ctx.lineWidth = 22;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.strokeRect(-32, -165, 64, 42);
-
-      ctx.beginPath();
-      ctx.moveTo(0, -123);
-      ctx.lineTo(0, 45);
-      ctx.stroke();
-
+      // Empuñadura en D (arriba)
       ctx.fillStyle = "#a3e635";
       ctx.beginPath();
-      ctx.moveTo(-55, 45);
-      ctx.lineTo(55, 45);
-      ctx.lineTo(48, 130);
-      ctx.quadraticCurveTo(0, 175, -48, 130);
+      ctx.roundRect(-34, -155, 68, 52, 14);
+      ctx.fill();
+
+      // Hueco interior de la empuñadura
+      ctx.fillStyle = "#141816";
+      ctx.beginPath();
+      ctx.moveTo(-18, -141);
+      ctx.lineTo(18, -141);
+      ctx.lineTo(16, -124);
+      ctx.quadraticCurveTo(0, -112, -16, -124);
       ctx.closePath();
       ctx.fill();
+
+      // Acople superior del mango
+      ctx.fillStyle = "#a3e635";
+      ctx.beginPath();
+      ctx.roundRect(-14, -108, 28, 24, 6);
+      ctx.fill();
+
+      // Mango central
+      ctx.fillRect(-10, -84, 20, 108);
+
+      // Acople inferior de la hoja
+      ctx.beginPath();
+      ctx.roundRect(-16, 20, 32, 24, 6);
+      ctx.fill();
+
+      // Hoja de la pala (punta curva)
+      ctx.beginPath();
+      ctx.moveTo(-54, 42);
+      ctx.lineTo(54, 42);
+      ctx.lineTo(54, 96);
+      ctx.quadraticCurveTo(54, 136, 0, 160);
+      ctx.quadraticCurveTo(-54, 136, -54, 96);
+      ctx.closePath();
+      ctx.fill();
+
+      // Detalle de nervadura y brillo interior en la hoja
+      ctx.strokeStyle = "#141816";
+      ctx.lineWidth = 7;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-40, 56);
+      ctx.lineTo(-40, 94);
+      ctx.quadraticCurveTo(-40, 122, -14, 138);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(10, 42);
+      ctx.lineTo(-10, 95);
+      ctx.stroke();
+
       ctx.restore();
 
       const pngDataUrl = canvas.toDataURL("image/png");
@@ -179,13 +217,20 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: var(--lime);
-      color: var(--pill-text);
+      background: #141816;
+      border: 1px solid var(--lime-border);
+      color: var(--lime);
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 0 16px var(--lime-dim);
       flex-shrink: 0;
+    }
+
+    body.light-mode .brand-icon {
+      background: var(--lime);
+      color: var(--pill-text);
+      border-color: var(--lime);
     }
 
     .brand-text h1 {
@@ -1128,12 +1173,17 @@
 
   <header>
     <div class="brand">
-      <div class="brand-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/>
-          <path d="M13 19l6-6"/>
-          <path d="M16 16l4 4"/>
-          <path d="M19 21l2-2"/>
+      <div class="brand-icon" aria-label="Logo AgarrandoLaPala">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Empuñadura en D -->
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M23 7C21.3431 7 20 8.34315 20 10V15C20 19.4183 23.5817 23 28 23H36C40.4183 23 44 19.4183 44 15V10C44 8.34315 42.6569 7 41 7H23ZM25 12H39V14.5C39 16.433 37.433 18 35.5 18H28.5C26.567 18 25 16.433 25 14.5V12Z" fill="currentColor"/>
+          <!-- Mango -->
+          <rect x="29.5" y="22" width="5" height="17" rx="1.5" fill="currentColor"/>
+          <!-- Hoja de la pala -->
+          <path d="M20 38.5C20 37.6716 20.6716 37 21.5 37H42.5C43.3284 37 44 37.6716 44 38.5V47.5C44 53.2 38.5 57.5 32 60C25.5 57.5 20 53.2 20 47.5V38.5Z" fill="currentColor"/>
+          <!-- Detalle interior de la hoja -->
+          <path d="M23.5 41V47C23.5 50.5 26.8 53.5 30 55.2" stroke="#141816" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M34 37L30.5 48" stroke="#141816" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       </div>
       <div class="brand-text">
