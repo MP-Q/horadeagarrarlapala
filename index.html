@@ -4,22 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b1118" id="metaThemeColor" />
+  <meta name="color-scheme" content="dark" id="metaColorScheme" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AgarrandoLaPala" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icon-512.png" />
-  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="icon" type="image/png" href="./icon-512.png?v=2" />
+  <link rel="apple-touch-icon" href="./icon-512.png?v=2" />
   <title>AgarrandoLaPala</title>
   <style>
     :root {
+      color-scheme: dark;
       /* MODO OSCURO: Noche en la Tierra de Ooo (Jake Dorado, Finn Azul, BMO Turquesa) */
       --bg: #0b1118;
       --surface: #121b26;
       --surface-elevated: #1a2636;
       --surface-hover: #223247;
       --hero-bg: linear-gradient(155deg, #162333 0%, #0f1722 100%);
-      --lifetime-bg: linear-gradient(145deg, #17212b 0%, #0e151d 100%);
       --text: #f4f7fa;
       --text-strong: #ffffff;
       --muted: #8ea3b8;
@@ -50,13 +51,13 @@
     }
 
     body.light-mode {
+      color-scheme: light;
       /* MODO CLARO: Día en Ooo (Crema cálido del logo, Jake Oro, Finn Azul, BMO Turquesa) */
       --bg: #f7f3e8;
       --surface: #ffffff;
       --surface-elevated: #efe9d8;
       --surface-hover: #e5ddc8;
       --hero-bg: linear-gradient(155deg, #ffffff 0%, #eef7fc 100%);
-      --lifetime-bg: linear-gradient(145deg, #ffffff 0%, #fff8e6 100%);
       --text: #18222f;
       --text-strong: #0c131d;
       --muted: #5d6c7e;
@@ -132,7 +133,6 @@
       justify-content: center;
       box-shadow: 0 3px 12px var(--jake-dim);
       flex-shrink: 0;
-      cursor: pointer;
     }
 
     .brand-icon img {
@@ -619,63 +619,91 @@
       color: var(--muted);
     }
 
-    /* Histórico Global */
-    .lifetime-card {
-      background: var(--lifetime-bg);
+    /* Apartado: Resumen Independiente por Mes */
+    .monthly-breakdown-card {
+      background: var(--surface);
       border: 1px solid var(--jake-border);
       border-radius: 20px;
       padding: 16px;
       margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .breakdown-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: var(--shadow);
-      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .lifetime-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .lifetime-tag {
-      font-size: 0.68rem;
+    .breakdown-title {
+      font-size: 0.8rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
       color: var(--finn);
-    }
-
-    .lifetime-hours {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text-strong);
-      letter-spacing: -0.4px;
-    }
-
-    .lifetime-days {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .lifetime-money-block {
-      text-align: right;
-    }
-
-    .lifetime-money-label {
-      font-size: 0.66rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: var(--muted);
-      font-weight: 700;
     }
 
-    .lifetime-money-val {
-      font-size: 1.35rem;
+    .breakdown-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+      gap: 8px;
+    }
+
+    .breakdown-row.active-month {
+      border-color: var(--finn-border);
+      background: var(--finn-dim);
+    }
+
+    .breakdown-month-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-strong);
+      text-transform: capitalize;
+    }
+
+    .breakdown-month-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .breakdown-month-money {
+      font-size: 1rem;
       font-weight: 800;
       color: var(--jake);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .breakdown-paid-chip {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--bmo);
       margin-top: 2px;
     }
 
@@ -703,8 +731,8 @@
     }
 
     .payments-total {
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--bmo);
       background: var(--bmo-dim);
       border: 1px solid var(--bmo-border);
@@ -1179,22 +1207,18 @@
     </div>
   </section>
 
-  <section class="lifetime-card">
-    <div class="lifetime-info">
-      <span class="lifetime-tag">Histórico Global</span>
-      <div class="lifetime-hours" id="totalLifetimeHours">0h 0m</div>
-      <div class="lifetime-days" id="totalLifetimeDays">0 días trabajados</div>
+  <section class="monthly-breakdown-card">
+    <div class="breakdown-header">
+      <span class="breakdown-title">Plata por Mes</span>
+      <span class="breakdown-badge" id="activeMonthsCount">0 meses</span>
     </div>
-    <div class="lifetime-money-block">
-      <div class="lifetime-money-label">Total Acumulado</div>
-      <div class="lifetime-money-val" id="totalLifetimeMoney">$0</div>
-    </div>
+    <div class="breakdown-list" id="monthlyBreakdownList"></div>
   </section>
 
   <section class="payments-card">
     <div class="payments-header">
       <span class="payments-title">Registro de Cobros</span>
-      <span class="payments-total" id="totalPaidSum">Cobrado: $0</span>
+      <span class="payments-total" id="totalPaidCount">0 cobrados</span>
     </div>
     <div class="payments-list" id="paymentsList"></div>
   </section>
@@ -1321,17 +1345,22 @@
 
     const themeToggleBtn = document.getElementById("themeToggleBtn");
     const metaThemeColor = document.getElementById("metaThemeColor");
+    const metaColorScheme = document.getElementById("metaColorScheme");
     const savedTheme = localStorage.getItem(THEME_KEY);
 
     function applyTheme(theme) {
       if (theme === "light") {
         document.body.classList.add("light-mode");
+        document.documentElement.style.colorScheme = "light";
         themeToggleBtn.textContent = "🌙";
         metaThemeColor.setAttribute("content", "#f7f3e8");
+        if (metaColorScheme) metaColorScheme.setAttribute("content", "light");
       } else {
         document.body.classList.remove("light-mode");
+        document.documentElement.style.colorScheme = "dark";
         themeToggleBtn.textContent = "☀️";
         metaThemeColor.setAttribute("content", "#0b1118");
+        if (metaColorScheme) metaColorScheme.setAttribute("content", "dark");
       }
     }
 
@@ -1397,10 +1426,9 @@
 
     const monthCoverageEl = document.getElementById("monthCoverage");
     const monthProgressFill = document.getElementById("monthProgressFill");
-    const totalLifetimeHours = document.getElementById("totalLifetimeHours");
-    const totalLifetimeDays = document.getElementById("totalLifetimeDays");
-    const totalLifetimeMoney = document.getElementById("totalLifetimeMoney");
-    const totalPaidSum = document.getElementById("totalPaidSum");
+    const activeMonthsCount = document.getElementById("activeMonthsCount");
+    const monthlyBreakdownList = document.getElementById("monthlyBreakdownList");
+    const totalPaidCount = document.getElementById("totalPaidCount");
     const paymentsList = document.getElementById("paymentsList");
     const saveStatus = document.getElementById("saveStatus");
 
@@ -1610,15 +1638,52 @@
       closePayModal();
     });
 
+    function renderMonthlyBreakdown(monthlyMap, currentViewKey) {
+      const monthKeys = Object.keys(monthlyMap).sort().reverse();
+      activeMonthsCount.textContent = `${monthKeys.length} ${monthKeys.length === 1 ? "mes" : "meses"}`;
+
+      if (monthKeys.length === 0) {
+        monthlyBreakdownList.innerHTML = `<div class="payment-empty">Tocá un día en el calendario para registrar horas y ver cuánto corresponde en el mes.</div>`;
+        return;
+      }
+
+      monthlyBreakdownList.innerHTML = "";
+      monthKeys.forEach(mKey => {
+        const stats = monthlyMap[mKey];
+        const [yStr, mStr] = mKey.split("-");
+        const mObj = buildMonthObj(Number(yStr), Number(mStr) - 1);
+        const paidEntry = paymentsData[mKey];
+
+        const row = document.createElement("div");
+        row.className = "breakdown-row";
+        if (mKey === currentViewKey) row.classList.add("active-month");
+
+        const left = document.createElement("div");
+        left.innerHTML = `
+          <div class="breakdown-month-name">${mObj.name}</div>
+          <div class="breakdown-month-meta">${stats.days} ${stats.days === 1 ? "día" : "días"} · ${formatMinutes(stats.mins)}</div>
+        `;
+
+        const right = document.createElement("div");
+        right.className = "breakdown-month-money";
+        right.innerHTML = `${calculateMoney(stats.mins)}${paidEntry ? `<span class="breakdown-paid-chip">✓ Cobrado</span>` : ""}`;
+
+        row.addEventListener("click", () => {
+          viewYear = mObj.year;
+          viewMonth = mObj.month;
+          renderCalendar();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        row.appendChild(left);
+        row.appendChild(right);
+        monthlyBreakdownList.appendChild(row);
+      });
+    }
+
     function renderPaymentsHistory() {
       const keys = Object.keys(paymentsData).sort().reverse();
-      let totalCollected = 0;
-
-      keys.forEach(k => {
-        totalCollected += Number(paymentsData[k].amount) || 0;
-      });
-
-      totalPaidSum.textContent = `Cobrado: ${formatCurrency(totalCollected)}`;
+      totalPaidCount.textContent = `${keys.length} ${keys.length === 1 ? "cobrado" : "cobrados"}`;
 
       if (keys.length === 0) {
         paymentsList.innerHTML = `<div class="payment-empty">Todavía no marcaste ningún mes como cobrado.</div>`;
@@ -1681,16 +1746,19 @@
 
       let mDays = 0;
       let mMins = 0;
-      let tDays = 0;
-      let tMins = 0;
 
       const weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
+      const monthlyMap = {};
 
       for (const [dateKey, entry] of Object.entries(workData)) {
         const mins = getEntryTotalMinutes(entry);
         if (mins > 0) {
-          tDays++;
-          tMins += mins;
+          const entryMonthKey = dateKey.slice(0, 7);
+          if (!monthlyMap[entryMonthKey]) {
+            monthlyMap[entryMonthKey] = { days: 0, mins: 0 };
+          }
+          monthlyMap[entryMonthKey].days += 1;
+          monthlyMap[entryMonthKey].mins += mins;
 
           if (dateKey.startsWith(monthPrefix)) {
             mDays++;
@@ -1741,10 +1809,7 @@
         }
       }
 
-      totalLifetimeHours.textContent = formatMinutes(tMins);
-      totalLifetimeDays.textContent = `${tDays} ${tDays === 1 ? "día trabajado" : "días trabajados"}`;
-      totalLifetimeMoney.textContent = calculateMoney(tMins);
-
+      renderMonthlyBreakdown(monthlyMap, mKey);
       renderPaymentsHistory();
     }
 
