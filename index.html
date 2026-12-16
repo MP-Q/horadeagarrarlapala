@@ -3,180 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#090b0a" id="metaThemeColor" />
+  <meta name="theme-color" content="#0b1118" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AgarrandoLaPala" />
-  <link rel="manifest" href="manifest.json" id="dynamicManifest" />
-  <link rel="icon" id="dynamicFavicon" />
-  <link rel="apple-touch-icon" id="dynamicAppleIcon" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-512.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
   <title>AgarrandoLaPala</title>
-  <script>
-    (function generateAppIcon() {
-      const canvas = document.createElement("canvas");
-      canvas.width = 512;
-      canvas.height = 512;
-      const ctx = canvas.getContext("2d");
-
-      // Fondo oscuro redondeado
-      ctx.fillStyle = "#090b0a";
-      ctx.beginPath();
-      ctx.roundRect(0, 0, 512, 512, 110);
-      ctx.fill();
-
-      // Marco interior sutil
-      ctx.fillStyle = "#141816";
-      ctx.beginPath();
-      ctx.roundRect(36, 36, 440, 440, 88);
-      ctx.fill();
-
-      ctx.strokeStyle = "rgba(163, 230, 53, 0.35)";
-      ctx.lineWidth = 8;
-      ctx.beginPath();
-      ctx.roundRect(36, 36, 440, 440, 88);
-      ctx.stroke();
-
-      // Dibujo vectorial de la pala centrada
-      ctx.save();
-      ctx.translate(256, 256);
-
-      // Empuñadura en D (arriba)
-      ctx.fillStyle = "#a3e635";
-      ctx.beginPath();
-      ctx.roundRect(-34, -155, 68, 52, 14);
-      ctx.fill();
-
-      // Hueco interior de la empuñadura
-      ctx.fillStyle = "#141816";
-      ctx.beginPath();
-      ctx.moveTo(-18, -141);
-      ctx.lineTo(18, -141);
-      ctx.lineTo(16, -124);
-      ctx.quadraticCurveTo(0, -112, -16, -124);
-      ctx.closePath();
-      ctx.fill();
-
-      // Acople superior del mango
-      ctx.fillStyle = "#a3e635";
-      ctx.beginPath();
-      ctx.roundRect(-14, -108, 28, 24, 6);
-      ctx.fill();
-
-      // Mango central
-      ctx.fillRect(-10, -84, 20, 108);
-
-      // Acople inferior de la hoja
-      ctx.beginPath();
-      ctx.roundRect(-16, 20, 32, 24, 6);
-      ctx.fill();
-
-      // Hoja de la pala (punta curva)
-      ctx.beginPath();
-      ctx.moveTo(-54, 42);
-      ctx.lineTo(54, 42);
-      ctx.lineTo(54, 96);
-      ctx.quadraticCurveTo(54, 136, 0, 160);
-      ctx.quadraticCurveTo(-54, 136, -54, 96);
-      ctx.closePath();
-      ctx.fill();
-
-      // Detalle de nervadura y brillo interior en la hoja
-      ctx.strokeStyle = "#141816";
-      ctx.lineWidth = 7;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-40, 56);
-      ctx.lineTo(-40, 94);
-      ctx.quadraticCurveTo(-40, 122, -14, 138);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(10, 42);
-      ctx.lineTo(-10, 95);
-      ctx.stroke();
-
-      ctx.restore();
-
-      const pngDataUrl = canvas.toDataURL("image/png");
-      document.getElementById("dynamicFavicon").href = pngDataUrl;
-      document.getElementById("dynamicAppleIcon").href = pngDataUrl;
-
-      const manifest = {
-        name: "AgarrandoLaPala",
-        short_name: "AgarrandoLaPala",
-        description: "Control de días, horas y ganancias trabajadas",
-        start_url: location.href,
-        display: "standalone",
-        background_color: "#090b0a",
-        theme_color: "#090b0a",
-        orientation: "portrait",
-        icons: [
-          {
-            src: pngDataUrl,
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "any maskable"
-          }
-        ]
-      };
-
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      document.getElementById("dynamicManifest").href = URL.createObjectURL(blob);
-    })();
-  </script>
   <style>
     :root {
-      --bg: #090b0a;
-      --surface: #121614;
-      --surface-elevated: #191f1c;
-      --surface-hover: #222a26;
-      --hero-bg: linear-gradient(155deg, #161d19 0%, #0e1210 100%);
-      --lifetime-bg: linear-gradient(145deg, #111814, #0b0e0c);
-      --text: #f8faf9;
+      /* MODO OSCURO: Noche en la Tierra de Ooo (Jake Dorado, Finn Azul, BMO Turquesa) */
+      --bg: #0b1118;
+      --surface: #121b26;
+      --surface-elevated: #1a2636;
+      --surface-hover: #223247;
+      --hero-bg: linear-gradient(155deg, #162333 0%, #0f1722 100%);
+      --lifetime-bg: linear-gradient(145deg, #17212b 0%, #0e151d 100%);
+      --text: #f4f7fa;
       --text-strong: #ffffff;
-      --muted: #8a9990;
-      --lime: #a3e635;
-      --lime-bright: #bef264;
-      --mint: #4ade80;
-      --accent-text: #a3e635;
-      --pill-text: #090b0a;
-      --lime-dim: rgba(163, 230, 53, 0.14);
-      --lime-border: rgba(163, 230, 53, 0.35);
-      --badge-bg: rgba(74, 222, 128, 0.1);
-      --badge-border: rgba(74, 222, 128, 0.25);
+      --muted: #8ea3b8;
+
+      /* Jake (Dorado / Ámbar) */
+      --jake: #f5b82e;
+      --jake-bright: #ffd15c;
+      --jake-dim: rgba(245, 184, 46, 0.16);
+      --jake-border: rgba(245, 184, 46, 0.42);
+      --pill-text: #14110a;
+
+      /* Finn (Azul Cielo / Mochila) */
+      --finn: #38bdf8;
+      --finn-dim: rgba(56, 189, 248, 0.15);
+      --finn-border: rgba(56, 189, 248, 0.38);
+
+      /* BMO (Turquesa Consola) */
+      --bmo: #2dd4bf;
+      --bmo-dim: rgba(45, 212, 191, 0.13);
+      --bmo-border: rgba(45, 212, 191, 0.32);
+
       --today-border: #ffffff;
-      --danger: #f87171;
-      --danger-bg: rgba(248, 113, 113, 0.12);
-      --danger-border: rgba(248, 113, 113, 0.35);
-      --border: #202723;
-      --shadow: none;
+      --danger: #fb7185;
+      --danger-bg: rgba(251, 113, 133, 0.13);
+      --danger-border: rgba(251, 113, 133, 0.36);
+      --border: #202e40;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
 
     body.light-mode {
-      --bg: #f3f6f4;
+      /* MODO CLARO: Día en Ooo (Crema cálido del logo, Jake Oro, Finn Azul, BMO Turquesa) */
+      --bg: #f7f3e8;
       --surface: #ffffff;
-      --surface-elevated: #eaf0ec;
-      --surface-hover: #dfe8e2;
-      --hero-bg: linear-gradient(155deg, #ffffff 0%, #edf7f0 100%);
-      --lifetime-bg: linear-gradient(145deg, #ffffff, #f0f9f3);
-      --text: #0f1713;
-      --text-strong: #06100b;
-      --muted: #5c6e63;
-      --lime: #16a34a;
-      --lime-bright: #15803d;
-      --mint: #059669;
-      --accent-text: #15803d;
-      --pill-text: #ffffff;
-      --lime-dim: rgba(22, 163, 74, 0.12);
-      --lime-border: rgba(22, 163, 74, 0.35);
-      --badge-bg: rgba(22, 163, 74, 0.1);
-      --badge-border: rgba(22, 163, 74, 0.25);
-      --today-border: #0f1713;
-      --danger: #dc2626;
-      --danger-bg: rgba(220, 38, 38, 0.08);
-      --danger-border: rgba(220, 38, 38, 0.3);
-      --border: #dce4df;
-      --shadow: 0 2px 10px rgba(15, 23, 19, 0.04);
+      --surface-elevated: #efe9d8;
+      --surface-hover: #e5ddc8;
+      --hero-bg: linear-gradient(155deg, #ffffff 0%, #eef7fc 100%);
+      --lifetime-bg: linear-gradient(145deg, #ffffff 0%, #fff8e6 100%);
+      --text: #18222f;
+      --text-strong: #0c131d;
+      --muted: #5d6c7e;
+
+      /* Jake (Dorado Intenso) */
+      --jake: #e59a0c;
+      --jake-bright: #d98a00;
+      --jake-dim: rgba(229, 154, 12, 0.14);
+      --jake-border: rgba(229, 154, 12, 0.42);
+      --pill-text: #1a1204;
+
+      /* Finn (Azul Rey / Cielo) */
+      --finn: #0284c7;
+      --finn-dim: rgba(2, 132, 199, 0.12);
+      --finn-border: rgba(2, 132, 199, 0.36);
+
+      /* BMO (Verde Turquesa) */
+      --bmo: #0d9488;
+      --bmo-dim: rgba(13, 148, 136, 0.11);
+      --bmo-border: rgba(13, 148, 136, 0.3);
+
+      --today-border: #0284c7;
+      --danger: #e11d48;
+      --danger-bg: rgba(225, 29, 72, 0.08);
+      --danger-border: rgba(225, 29, 72, 0.3);
+      --border: #e2dac6;
+      --shadow: 0 3px 12px rgba(24, 34, 47, 0.06);
     }
 
     * {
@@ -210,27 +117,29 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #141816;
-      border: 1px solid var(--lime-border);
-      color: var(--lime);
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #faf3e3;
+      border: 2px solid var(--jake);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 16px var(--lime-dim);
+      box-shadow: 0 3px 12px var(--jake-dim);
       flex-shrink: 0;
+      cursor: pointer;
     }
 
-    body.light-mode .brand-icon {
-      background: var(--lime);
-      color: var(--pill-text);
-      border-color: var(--lime);
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-text h1 {
@@ -238,6 +147,7 @@
       font-weight: 800;
       letter-spacing: -0.3px;
       line-height: 1.1;
+      color: var(--text-strong);
     }
 
     .live-date {
@@ -256,10 +166,10 @@
 
     .saved-badge {
       font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--mint);
-      background: var(--badge-bg);
-      border: 1px solid var(--badge-border);
+      font-weight: 700;
+      color: var(--bmo);
+      background: var(--bmo-dim);
+      border: 1px solid var(--bmo-border);
       padding: 5px 9px;
       border-radius: 99px;
       white-space: nowrap;
@@ -269,8 +179,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -285,8 +195,8 @@
       display: none;
       justify-content: space-between;
       align-items: center;
-      background: var(--lime-dim);
-      border: 1px solid var(--lime-border);
+      background: var(--jake-dim);
+      border: 1px solid var(--jake-border);
       border-radius: 14px;
       padding: 10px 14px;
       margin-bottom: 12px;
@@ -304,7 +214,7 @@
     }
 
     .install-btn {
-      background: var(--lime);
+      background: var(--jake);
       color: var(--pill-text);
       border: none;
       border-radius: 99px;
@@ -340,8 +250,8 @@
     }
 
     .nav-btn:active {
-      background: var(--lime);
-      color: var(--pill-text);
+      background: var(--finn);
+      color: #ffffff;
     }
 
     .nav-btn:disabled {
@@ -359,22 +269,26 @@
       font-size: 1rem;
       font-weight: 700;
       letter-spacing: -0.2px;
+      text-transform: capitalize;
     }
 
     .today-pill {
-      background: var(--lime-dim);
-      border: 1px solid var(--lime-border);
-      color: var(--accent-text);
+      background: var(--finn-dim);
+      border: 1px solid var(--finn-border);
+      color: var(--finn);
       font-size: 0.68rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 99px;
       cursor: pointer;
-      display: none;
+      transition: all 0.15s ease;
     }
 
-    .today-pill.visible {
-      display: inline-block;
+    .today-pill.is-current {
+      background: var(--bmo-dim);
+      border-color: var(--bmo-border);
+      color: var(--bmo);
+      cursor: default;
     }
 
     /* Tarjeta Principal Hero */
@@ -390,7 +304,7 @@
     }
 
     .hero-card.is-paid {
-      border-color: var(--lime-border);
+      border-color: var(--bmo-border);
     }
 
     .hero-card::after {
@@ -398,9 +312,9 @@
       position: absolute;
       top: -40px;
       right: -40px;
-      width: 140px;
-      height: 140px;
-      background: radial-gradient(circle, var(--lime-dim) 0%, transparent 70%);
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, var(--jake-dim) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -416,15 +330,15 @@
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.7px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .hero-pill {
       font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--pill-text);
-      background: var(--lime);
-      padding: 3px 9px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--finn);
+      padding: 3px 10px;
       border-radius: 99px;
     }
 
@@ -445,7 +359,7 @@
     }
 
     .hero-main-value span {
-      color: var(--accent-text);
+      color: var(--finn);
     }
 
     .hero-money-box {
@@ -455,7 +369,7 @@
     .hero-money {
       font-size: 1.55rem;
       font-weight: 800;
-      color: var(--accent-text);
+      color: var(--jake);
       letter-spacing: -0.5px;
     }
 
@@ -516,10 +430,10 @@
     }
 
     .pay-toggle-btn.paid {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: var(--pill-text);
-      box-shadow: 0 2px 10px var(--lime-dim);
+      background: var(--bmo);
+      border-color: var(--bmo);
+      color: #06211e;
+      box-shadow: 0 2px 10px var(--bmo-dim);
     }
 
     /* Calendario */
@@ -575,12 +489,13 @@
     }
 
     .day-cell.today {
-      border: 1.5px solid var(--today-border);
+      border: 2px solid var(--today-border);
+      box-shadow: 0 0 0 1px var(--finn-dim);
     }
 
     .day-cell.worked {
-      background: var(--lime-dim);
-      border-color: var(--lime-border);
+      background: var(--finn-dim);
+      border-color: var(--finn-border);
     }
 
     .day-number {
@@ -591,12 +506,13 @@
 
     .day-cell.worked .day-number {
       color: var(--text-strong);
+      font-weight: 700;
     }
 
     .day-hours {
       font-size: 0.62rem;
       font-weight: 800;
-      color: var(--accent-text);
+      color: var(--jake);
       margin-top: 2px;
       text-align: center;
       line-height: 1.05;
@@ -606,7 +522,7 @@
     .note-dot {
       width: 5px;
       height: 5px;
-      background: var(--mint);
+      background: var(--bmo);
       border-radius: 50%;
       position: absolute;
       top: 5px;
@@ -638,8 +554,8 @@
 
     .stats-subtitle {
       font-size: 0.72rem;
-      color: var(--accent-text);
-      font-weight: 600;
+      color: var(--bmo);
+      font-weight: 700;
     }
 
     .progress-track {
@@ -655,7 +571,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--mint), var(--lime));
+      background: linear-gradient(90deg, var(--finn), var(--bmo), var(--jake));
       border-radius: 99px;
       transition: width 0.35s ease;
     }
@@ -692,21 +608,21 @@
     .bar-fill {
       width: 100%;
       height: 4%;
-      background: var(--lime);
+      background: linear-gradient(180deg, var(--jake-bright), var(--jake));
       border-radius: 6px;
       transition: height 0.35s ease;
     }
 
     .bar-label {
       font-size: 0.65rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
     }
 
-    /* Apartado Dedicado: Total Histórico Acumulado */
+    /* Histórico Global */
     .lifetime-card {
       background: var(--lifetime-bg);
-      border: 1px solid var(--lime-border);
+      border: 1px solid var(--jake-border);
       border-radius: 20px;
       padding: 16px;
       margin-bottom: 14px;
@@ -725,10 +641,10 @@
 
     .lifetime-tag {
       font-size: 0.68rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: var(--accent-text);
+      color: var(--finn);
     }
 
     .lifetime-hours {
@@ -759,7 +675,7 @@
     .lifetime-money-val {
       font-size: 1.35rem;
       font-weight: 800;
-      color: var(--accent-text);
+      color: var(--jake);
       margin-top: 2px;
     }
 
@@ -789,9 +705,9 @@
     .payments-total {
       font-size: 0.78rem;
       font-weight: 800;
-      color: var(--accent-text);
-      background: var(--lime-dim);
-      border: 1px solid var(--lime-border);
+      color: var(--bmo);
+      background: var(--bmo-dim);
+      border: 1px solid var(--bmo-border);
       padding: 3px 10px;
       border-radius: 99px;
     }
@@ -823,13 +739,14 @@
     }
 
     .payment-row:active {
-      border-color: var(--lime-border);
+      border-color: var(--bmo-border);
     }
 
     .payment-month {
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--text-strong);
+      text-transform: capitalize;
     }
 
     .payment-meta {
@@ -840,7 +757,7 @@
 
     .payment-note-tag {
       font-size: 0.7rem;
-      color: var(--mint);
+      color: var(--bmo);
       margin-top: 2px;
     }
 
@@ -854,7 +771,7 @@
     .payment-amount {
       font-size: 0.92rem;
       font-weight: 800;
-      color: var(--accent-text);
+      color: var(--jake);
     }
 
     .payment-undo-btn {
@@ -897,9 +814,10 @@
     }
 
     .btn-whatsapp {
-      background: var(--lime-dim);
-      border-color: var(--lime-border);
-      color: var(--accent-text);
+      background: var(--bmo-dim);
+      border-color: var(--bmo-border);
+      color: var(--bmo);
+      font-weight: 700;
     }
 
     .backup-row {
@@ -908,11 +826,11 @@
       gap: 10px;
     }
 
-    /* Modales (Día y Cobro) */
+    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(6, 10, 15, 0.76);
       backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
@@ -950,15 +868,16 @@
 
     .modal-header h2 {
       font-size: 1.08rem;
-      color: var(--accent-text);
-      font-weight: 700;
+      color: var(--finn);
+      font-weight: 800;
     }
 
     .modal-preview-money {
       font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--mint);
-      background: var(--badge-bg);
+      font-weight: 800;
+      color: var(--jake);
+      background: var(--jake-dim);
+      border: 1px solid var(--jake-border);
       padding: 4px 10px;
       border-radius: 99px;
     }
@@ -994,9 +913,9 @@
     }
 
     .quick-btn:active {
-      background: var(--lime);
-      color: var(--pill-text);
-      border-color: var(--lime);
+      background: var(--finn);
+      color: #ffffff;
+      border-color: var(--finn);
     }
 
     .hm-picker {
@@ -1034,7 +953,7 @@
     .step-btn {
       background: var(--surface-elevated);
       border: 1px solid var(--border);
-      color: var(--accent-text);
+      color: var(--finn);
       width: 38px;
       height: 40px;
       border-radius: 10px;
@@ -1044,8 +963,8 @@
     }
 
     .step-btn:active {
-      background: var(--lime);
-      color: var(--pill-text);
+      background: var(--finn);
+      color: #ffffff;
     }
 
     .hm-input {
@@ -1062,10 +981,9 @@
 
     .hm-input:focus {
       outline: none;
-      color: var(--accent-text);
+      color: var(--finn);
     }
 
-    /* Estilos específicos del modal de cobro */
     .pay-calc-banner {
       display: flex;
       justify-content: space-between;
@@ -1080,9 +998,9 @@
     }
 
     .pay-reset-btn {
-      background: var(--lime-dim);
-      border: 1px solid var(--lime-border);
-      color: var(--accent-text);
+      background: var(--finn-dim);
+      border: 1px solid var(--finn-border);
+      color: var(--finn);
       font-size: 0.72rem;
       font-weight: 700;
       padding: 4px 9px;
@@ -1092,7 +1010,7 @@
 
     .pay-amount-box {
       background: var(--bg);
-      border: 1px solid var(--lime-border);
+      border: 1px solid var(--jake-border);
       border-radius: 14px;
       padding: 10px 14px;
       margin-bottom: 12px;
@@ -1104,7 +1022,7 @@
     .pay-currency-sign {
       font-size: 1.5rem;
       font-weight: 800;
-      color: var(--accent-text);
+      color: var(--jake);
     }
 
     .pay-amount-input {
@@ -1133,7 +1051,7 @@
 
     .note-input:focus {
       outline: none;
-      border-color: var(--lime-border);
+      border-color: var(--bmo-border);
     }
 
     .modal-actions {
@@ -1153,7 +1071,7 @@
     }
 
     .btn-save {
-      background: var(--lime);
+      background: var(--jake);
       border: none;
       color: var(--pill-text);
       padding: 14px;
@@ -1161,7 +1079,7 @@
       font-weight: 800;
       font-size: 0.98rem;
       cursor: pointer;
-      box-shadow: 0 4px 16px var(--lime-dim);
+      box-shadow: 0 4px 16px var(--jake-dim);
     }
 
     .btn-save:active {
@@ -1173,18 +1091,8 @@
 
   <header>
     <div class="brand">
-      <div class="brand-icon" aria-label="Logo AgarrandoLaPala">
-        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Empuñadura en D -->
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M23 7C21.3431 7 20 8.34315 20 10V15C20 19.4183 23.5817 23 28 23H36C40.4183 23 44 19.4183 44 15V10C44 8.34315 42.6569 7 41 7H23ZM25 12H39V14.5C39 16.433 37.433 18 35.5 18H28.5C26.567 18 25 16.433 25 14.5V12Z" fill="currentColor"/>
-          <!-- Mango -->
-          <rect x="29.5" y="22" width="5" height="17" rx="1.5" fill="currentColor"/>
-          <!-- Hoja de la pala -->
-          <path d="M20 38.5C20 37.6716 20.6716 37 21.5 37H42.5C43.3284 37 44 37.6716 44 38.5V47.5C44 53.2 38.5 57.5 32 60C25.5 57.5 20 53.2 20 47.5V38.5Z" fill="currentColor"/>
-          <!-- Detalle interior de la hoja -->
-          <path d="M23.5 41V47C23.5 50.5 26.8 53.5 30 55.2" stroke="#141816" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M34 37L30.5 48" stroke="#141816" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
+      <div class="brand-icon" title="Hora de Agarrar la Pala">
+        <img src="./logo-header.png" onerror="this.onerror=null;this.src='./icon-512.png';" alt="Logo Hora de Agarrar la Pala" />
       </div>
       <div class="brand-text">
         <h1>agarrandolapala</h1>
@@ -1206,12 +1114,11 @@
     <button class="nav-btn" id="prevMonthBtn">&#8249;</button>
     <div class="month-center">
       <div class="month-label" id="currentMonthLabel">Diciembre 2026</div>
-      <button class="today-pill" id="goTodayBtn">Hoy</button>
+      <button class="today-pill is-current" id="goTodayBtn">● Mes actual</button>
     </div>
     <button class="nav-btn" id="nextMonthBtn">&#8250;</button>
   </nav>
 
-  <!-- Tarjeta Principal: Contador del Mes + Plata + Botón Cobrado -->
   <section class="hero-card" id="heroCard">
     <div class="hero-top">
       <span class="hero-label" id="heroMonthTitle">Total Diciembre 2026</span>
@@ -1239,7 +1146,6 @@
     </div>
   </section>
 
-  <!-- Grilla del Calendario -->
   <main class="calendar-container">
     <div class="weekdays">
       <div>LUN</div>
@@ -1253,7 +1159,6 @@
     <div class="days-grid" id="daysGrid"></div>
   </main>
 
-  <!-- Panel de Estadísticas Visuales del Mes -->
   <section class="stats-panel">
     <div class="stats-header">
       <span class="stats-title">Rendimiento del mes</span>
@@ -1274,7 +1179,6 @@
     </div>
   </section>
 
-  <!-- Apartado Independiente: Total Histórico Acumulado -->
   <section class="lifetime-card">
     <div class="lifetime-info">
       <span class="lifetime-tag">Histórico Global</span>
@@ -1287,7 +1191,6 @@
     </div>
   </section>
 
-  <!-- Registro de Cobros -->
   <section class="payments-card">
     <div class="payments-header">
       <span class="payments-title">Registro de Cobros</span>
@@ -1296,7 +1199,6 @@
     <div class="payments-list" id="paymentsList"></div>
   </section>
 
-  <!-- Opciones Extra -->
   <section class="actions-bar">
     <button class="btn-action btn-whatsapp" id="copySummaryBtn">
       Copiar resumen del mes para WhatsApp
@@ -1308,7 +1210,6 @@
     </div>
   </section>
 
-  <!-- Modal 1: Cargar horas y minutos del día -->
   <div class="modal-backdrop" id="dayModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1353,7 +1254,6 @@
     </div>
   </div>
 
-  <!-- Modal 2: Confirmar / Editar monto exacto cobrado -->
   <div class="modal-backdrop" id="payModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1387,8 +1287,16 @@
     const RATE_KEY = "agarrandolapala_hourly_rate";
     const DEFAULT_RATE = 3300;
 
+    const START_YEAR = 2026;
+    const START_MONTH = 10;
+
+    const MONTH_NAMES = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
     let deferredPrompt = null;
@@ -1419,11 +1327,11 @@
       if (theme === "light") {
         document.body.classList.add("light-mode");
         themeToggleBtn.textContent = "🌙";
-        metaThemeColor.setAttribute("content", "#f3f6f4");
+        metaThemeColor.setAttribute("content", "#f7f3e8");
       } else {
         document.body.classList.remove("light-mode");
         themeToggleBtn.textContent = "☀️";
-        metaThemeColor.setAttribute("content", "#090b0a");
+        metaThemeColor.setAttribute("content", "#0b1118");
       }
     }
 
@@ -1436,54 +1344,47 @@
       applyTheme(nextTheme);
     });
 
-    const AVAILABLE_MONTHS = [
-      { year: 2026, month: 10, name: "Noviembre 2026" },
-      { year: 2026, month: 11, name: "Diciembre 2026" },
-      { year: 2027, month: 0,  name: "Enero 2027" },
-      { year: 2027, month: 1,  name: "Febrero 2027" },
-      { year: 2027, month: 2,  name: "Marzo 2027" },
-      { year: 2027, month: 3,  name: "Abril 2027" },
-      { year: 2027, month: 4,  name: "Mayo 2027" },
-      { year: 2027, month: 5,  name: "Junio 2027" },
-      { year: 2027, month: 6,  name: "Julio 2027" },
-      { year: 2027, month: 7,  name: "Agosto 2027" },
-      { year: 2027, month: 8,  name: "Septiembre 2027" },
-      { year: 2027, month: 9,  name: "Octubre 2027" },
-      { year: 2027, month: 10, name: "Noviembre 2027" },
-      { year: 2027, month: 11, name: "Diciembre 2027" }
-    ];
-
     let workData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
     let paymentsData = JSON.parse(localStorage.getItem(PAYMENTS_KEY)) || {};
-    let defaultMonthIndex = 1;
     let selectedDateKey = null;
     let activePayMonthObj = null;
 
-    const now = new Date();
-    const liveTodayText = document.getElementById("liveTodayText");
-    liveTodayText.textContent = now.toLocaleDateString("es-AR", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
+    const initialNow = new Date();
+    let realYear = initialNow.getFullYear();
+    let realMonth = initialNow.getMonth();
+    let realDay = initialNow.getDate();
 
-    const foundIndex = AVAILABLE_MONTHS.findIndex(
-      m => m.year === now.getFullYear() && m.month === now.getMonth()
-    );
-    if (foundIndex !== -1) {
-      defaultMonthIndex = foundIndex;
+    let viewYear = realYear;
+    let viewMonth = realMonth;
+
+    if (viewYear < START_YEAR || (viewYear === START_YEAR && viewMonth < START_MONTH)) {
+      viewYear = START_YEAR;
+      viewMonth = START_MONTH;
     }
-    let currentMonthIndex = defaultMonthIndex;
 
-    // Referencias DOM
+    function buildMonthObj(year, month) {
+      return {
+        year,
+        month,
+        name: `${MONTH_NAMES[month]} ${year}`
+      };
+    }
+
+    function isViewingRealCurrentMonth() {
+      return viewYear === realYear && viewMonth === realMonth;
+    }
+
+    function isAtStartMonth() {
+      return viewYear === START_YEAR && viewMonth === START_MONTH;
+    }
+
+    const liveTodayText = document.getElementById("liveTodayText");
     const daysGrid = document.getElementById("daysGrid");
     const currentMonthLabel = document.getElementById("currentMonthLabel");
     const prevMonthBtn = document.getElementById("prevMonthBtn");
     const nextMonthBtn = document.getElementById("nextMonthBtn");
     const goTodayBtn = document.getElementById("goTodayBtn");
 
-    // Hero
     const heroCard = document.getElementById("heroCard");
     const heroMonthTitle = document.getElementById("heroMonthTitle");
     const monthDaysBadge = document.getElementById("monthDaysBadge");
@@ -1494,7 +1395,6 @@
     const monthCoverageShort = document.getElementById("monthCoverageShort");
     const togglePaidBtn = document.getElementById("togglePaidBtn");
 
-    // Stats, Lifetime & Payments DOM
     const monthCoverageEl = document.getElementById("monthCoverage");
     const monthProgressFill = document.getElementById("monthProgressFill");
     const totalLifetimeHours = document.getElementById("totalLifetimeHours");
@@ -1504,7 +1404,6 @@
     const paymentsList = document.getElementById("paymentsList");
     const saveStatus = document.getElementById("saveStatus");
 
-    // Modal Día DOM
     const dayModal = document.getElementById("dayModal");
     const modalDateTitle = document.getElementById("modalDateTitle");
     const modalMoneyPreview = document.getElementById("modalMoneyPreview");
@@ -1512,13 +1411,53 @@
     const minsInput = document.getElementById("minsInput");
     const noteInput = document.getElementById("noteInput");
 
-    // Modal Cobro DOM
     const payModal = document.getElementById("payModal");
     const payModalTitle = document.getElementById("payModalTitle");
     const payCalcInfo = document.getElementById("payCalcInfo");
     const payAmountInput = document.getElementById("payAmountInput");
     const payNoteInput = document.getElementById("payNoteInput");
     const unmarkPaidBtn = document.getElementById("unmarkPaidBtn");
+
+    function updateHeaderLiveDate(dateObj) {
+      liveTodayText.textContent = dateObj.toLocaleDateString("es-AR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function syncWithRealClock(forceJumpToToday = false) {
+      const currentNow = new Date();
+      const newY = currentNow.getFullYear();
+      const newM = currentNow.getMonth();
+      const newD = currentNow.getDate();
+
+      updateHeaderLiveDate(currentNow);
+
+      const wasOnPreviousRealMonth = isViewingRealCurrentMonth();
+      const dateChanged = (newY !== realYear || newM !== realMonth || newD !== realDay);
+
+      realYear = newY;
+      realMonth = newM;
+      realDay = newD;
+
+      if (forceJumpToToday || (dateChanged && wasOnPreviousRealMonth)) {
+        viewYear = realYear;
+        viewMonth = realMonth;
+        renderCalendar();
+      } else if (dateChanged) {
+        renderCalendar();
+      }
+    }
+
+    updateHeaderLiveDate(initialNow);
+
+    setInterval(() => syncWithRealClock(false), 30000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncWithRealClock(false);
+    });
+    window.addEventListener("focus", () => syncWithRealClock(false));
 
     function getMonthKey(monthObj) {
       return `${monthObj.year}-${String(monthObj.month + 1).padStart(2, "0")}`;
@@ -1591,7 +1530,6 @@
       return mins;
     }
 
-    // Abrir Modal de Confirmación/Edición de Cobro
     function openPayModal(monthObj) {
       activePayMonthObj = monthObj;
       const mKey = getMonthKey(monthObj);
@@ -1621,7 +1559,7 @@
     }
 
     togglePaidBtn.addEventListener("click", () => {
-      openPayModal(AVAILABLE_MONTHS[currentMonthIndex]);
+      openPayModal(buildMonthObj(viewYear, viewMonth));
     });
 
     document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
@@ -1701,11 +1639,10 @@
           ${noteHtml}
         `;
 
-        // Tocar la fila permite editar ese cobro
         row.addEventListener("click", (e) => {
           if (e.target.classList.contains("payment-undo-btn")) return;
-          const foundMonth = AVAILABLE_MONTHS.find(m => getMonthKey(m) === mKey);
-          if (foundMonth) openPayModal(foundMonth);
+          const [yStr, mStr] = mKey.split("-");
+          openPayModal(buildMonthObj(Number(yStr), Number(mStr) - 1));
         });
 
         const right = document.createElement("div");
@@ -1736,7 +1673,7 @@
     }
 
     function updateSummaries() {
-      const currentMonthObj = AVAILABLE_MONTHS[currentMonthIndex];
+      const currentMonthObj = buildMonthObj(viewYear, viewMonth);
       const { year, month, name } = currentMonthObj;
       const mKey = getMonthKey(currentMonthObj);
       const monthPrefix = `${mKey}-`;
@@ -1812,16 +1749,19 @@
     }
 
     function renderCalendar() {
-      const { year, month, name } = AVAILABLE_MONTHS[currentMonthIndex];
+      const currentMonthObj = buildMonthObj(viewYear, viewMonth);
+      const { year, month, name } = currentMonthObj;
       currentMonthLabel.textContent = name;
 
-      prevMonthBtn.disabled = currentMonthIndex === 0;
-      nextMonthBtn.disabled = currentMonthIndex === AVAILABLE_MONTHS.length - 1;
+      prevMonthBtn.disabled = isAtStartMonth();
+      nextMonthBtn.disabled = false;
 
-      if (currentMonthIndex !== defaultMonthIndex) {
-        goTodayBtn.classList.add("visible");
+      if (isViewingRealCurrentMonth()) {
+        goTodayBtn.textContent = "● Mes actual";
+        goTodayBtn.classList.add("is-current");
       } else {
-        goTodayBtn.classList.remove("visible");
+        goTodayBtn.textContent = `Hoy (${MONTH_NAMES[realMonth].slice(0, 3)})`;
+        goTodayBtn.classList.remove("is-current");
       }
 
       daysGrid.innerHTML = "";
@@ -1830,7 +1770,7 @@
       const startOffset = firstDayOfMonth === 0 ? 6 : firstDayOfMonth - 1;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-      const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const todayKey = `${realYear}-${String(realMonth + 1).padStart(2, "0")}-${String(realDay).padStart(2, "0")}`;
 
       for (let i = 0; i < startOffset; i++) {
         const emptyCell = document.createElement("div");
@@ -1993,26 +1933,34 @@
     });
 
     prevMonthBtn.addEventListener("click", () => {
-      if (currentMonthIndex > 0) {
-        currentMonthIndex--;
-        renderCalendar();
+      if (isAtStartMonth()) return;
+      if (viewMonth === 0) {
+        viewYear--;
+        viewMonth = 11;
+      } else {
+        viewMonth--;
       }
-    });
-
-    nextMonthBtn.addEventListener("click", () => {
-      if (currentMonthIndex < AVAILABLE_MONTHS.length - 1) {
-        currentMonthIndex++;
-        renderCalendar();
-      }
-    });
-
-    goTodayBtn.addEventListener("click", () => {
-      currentMonthIndex = defaultMonthIndex;
       renderCalendar();
     });
 
+    nextMonthBtn.addEventListener("click", () => {
+      if (viewMonth === 11) {
+        viewYear++;
+        viewMonth = 0;
+      } else {
+        viewMonth++;
+      }
+      renderCalendar();
+    });
+
+    goTodayBtn.addEventListener("click", () => {
+      if (!isViewingRealCurrentMonth()) {
+        syncWithRealClock(true);
+      }
+    });
+
     document.getElementById("copySummaryBtn").addEventListener("click", () => {
-      const currentMonthObj = AVAILABLE_MONTHS[currentMonthIndex];
+      const currentMonthObj = buildMonthObj(viewYear, viewMonth);
       const { name } = currentMonthObj;
       const mKey = getMonthKey(currentMonthObj);
       const monthPrefix = `${mKey}-`;

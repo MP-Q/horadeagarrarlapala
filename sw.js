@@ -1,5 +1,11 @@
-const CACHE_NAME = "agarrandolapala-v4";
-const ASSETS = ["./", "./index.html", "./manifest.json"];
+const CACHE_NAME = "agarrandolapala-v5";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icon-512.png",
+  "./logo-header.png"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -11,7 +17,11 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
     )
   );
   self.clients.claim();
